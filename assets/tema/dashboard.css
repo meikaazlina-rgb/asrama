@@ -1,0 +1,185 @@
+/* Tema hijau untuk dashboard pengurus dan penghuni.
+   Dipanggil SETELAH adminlte.css. Tidak mengubah file AdminLTE.
+   Cara membatalkan: hapus baris <link> yang memanggil file ini.
+
+   Prinsip: hijau untuk identitas (sidebar, tombol, aksen),
+            netral untuk isi, warna status (kuning/hijau/merah) tidak diubah. */
+
+/* ================= palet (mode terang) ================= */
+:root,
+html[data-bs-theme="light"] {
+  --tema-primary: #0e7a5f;
+  --tema-primary-rgb: 14, 122, 95;
+  --tema-primary-hover: #0a6650;
+  --tema-primary-active: #085443;
+  --tema-link: #0b6e57;
+  --tema-link-hover: #07503f;
+  --tema-judul: #0b4a39;
+  --tema-tint: rgba(14, 122, 95, .09);
+  --tema-tint-kuat: rgba(14, 122, 95, .17);
+  --tema-emas: #f2c94c;
+
+  --bs-primary: #0e7a5f;
+  --bs-primary-rgb: 14, 122, 95;
+  --bs-link-color: #0b6e57;
+  --bs-link-color-rgb: 11, 110, 87;
+  --bs-link-hover-color: #07503f;
+  --bs-link-hover-color-rgb: 7, 80, 63;
+  --bs-tertiary-bg: #f2f7f5;
+  --bs-tertiary-bg-rgb: 242, 247, 245;
+}
+
+/* ================= palet (mode gelap) ================= */
+html[data-bs-theme="dark"] {
+  --tema-primary: #0f8463;
+  --tema-primary-rgb: 15, 132, 99;
+  --tema-primary-hover: #12987a;
+  --tema-primary-active: #0d7358;
+  --tema-link: #5fd9b0;
+  --tema-link-hover: #8cecc9;
+  --tema-judul: #8be8c5;
+  --tema-tint: rgba(95, 217, 176, .10);
+  --tema-tint-kuat: rgba(95, 217, 176, .18);
+
+  --bs-primary: #0f8463;
+  --bs-primary-rgb: 15, 132, 99;
+  --bs-link-color: #5fd9b0;
+  --bs-link-color-rgb: 95, 217, 176;
+  --bs-link-hover-color: #8cecc9;
+  --bs-link-hover-color-rgb: 140, 236, 201;
+
+  /* permukaan gelap sedikit kehijauan, bukan abu-abu murni */
+  --bs-body-bg: #17231f;
+  --bs-body-bg-rgb: 23, 35, 31;
+  --bs-tertiary-bg: #101a16;
+  --bs-tertiary-bg-rgb: 16, 26, 22;
+  --bs-secondary-bg: #1d2b26;
+  --bs-secondary-bg-rgb: 29, 43, 38;
+  --bs-border-color: #2a3d35;
+}
+
+/* ================= sidebar ================= */
+.app-sidebar.bg-body-secondary {
+  background: linear-gradient(180deg, #0b4a39 0%, #073a2d 100%) !important;
+}
+html[data-bs-theme="dark"] .app-sidebar.bg-body-secondary {
+  background: linear-gradient(180deg, #08342a 0%, #052a21 100%) !important;
+}
+.app-sidebar .sidebar-brand {
+  background: rgba(0, 0, 0, .18);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.app-sidebar .sidebar-menu .nav-link {
+  border-radius: 10px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.app-sidebar .sidebar-menu .nav-link:hover {
+  background-color: rgba(255, 255, 255, .09) !important;
+  color: #fff !important;
+}
+/* menu yang sedang dibuka: sorot lembut + garis emas di kiri */
+.app-sidebar .sidebar-menu .nav-link.active {
+  background-color: rgba(255, 255, 255, .14) !important;
+  color: #fff !important;
+  box-shadow: inset 4px 0 0 var(--tema-emas);
+  font-weight: 600;
+}
+
+/* ================= header atas ================= */
+.app-header {
+  border-bottom: 3px solid var(--tema-primary);
+}
+
+/* ================= judul halaman dan kartu ================= */
+.app-content-header h1 {
+  color: var(--tema-judul);
+  font-weight: 600;
+}
+.app-content .card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
+}
+html[data-bs-theme="dark"] .app-content .card {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+}
+.app-content .card-header {
+  background: linear-gradient(90deg, var(--tema-tint-kuat), transparent 75%);
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.app-content .card-title {
+  font-weight: 600;
+  color: var(--tema-judul);
+}
+
+/* ================= tabel ================= */
+.table {
+  --bs-table-striped-bg: var(--tema-tint);
+  --bs-table-hover-bg: var(--tema-tint-kuat);
+}
+/* baris judul tabel (kolom No, Judul, dst.) */
+.table tr:first-child > th {
+  --bs-table-bg-type: var(--tema-tint-kuat);
+  color: var(--tema-judul);
+}
+
+/* ================= tombol dan formulir ================= */
+.btn-primary {
+  --bs-btn-bg: var(--tema-primary);
+  --bs-btn-border-color: var(--tema-primary);
+  --bs-btn-hover-bg: var(--tema-primary-hover);
+  --bs-btn-hover-border-color: var(--tema-primary-hover);
+  --bs-btn-active-bg: var(--tema-primary-active);
+  --bs-btn-active-border-color: var(--tema-primary-active);
+  --bs-btn-disabled-bg: var(--tema-primary);
+  --bs-btn-disabled-border-color: var(--tema-primary);
+  --bs-btn-focus-shadow-rgb: var(--tema-primary-rgb);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--tema-link);
+  --bs-btn-border-color: var(--tema-primary);
+  --bs-btn-hover-bg: var(--tema-primary);
+  --bs-btn-hover-border-color: var(--tema-primary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--tema-primary-active);
+  --bs-btn-active-border-color: var(--tema-primary-active);
+  --bs-btn-active-color: #fff;
+}
+.btn-tool { color: var(--bs-secondary-color); }
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--tema-primary);
+  box-shadow: 0 0 0 .22rem rgba(var(--tema-primary-rgb), .25);
+}
+.form-check-input:checked {
+  background-color: var(--tema-primary);
+  border-color: var(--tema-primary);
+}
+.form-check-input:focus {
+  border-color: var(--tema-primary);
+  box-shadow: 0 0 0 .22rem rgba(var(--tema-primary-rgb), .25);
+}
+
+/* tab filter status di halaman perizinan pengurus */
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--tema-primary);
+  --bs-nav-pills-link-active-color: #fff;
+}
+
+/* ================= footer ================= */
+.app-footer {
+  border-top: 1px solid var(--bs-border-color);
+}
+
+/* ================= tampilan HP / layar kecil ================= */
+.table-responsive { -webkit-overflow-scrolling: touch; }
+@media (max-width: 768px) {
+  .app-content-header h1 { font-size: 1.3rem !important; }
+  .app-content-header .breadcrumb { font-size: .85rem; }
+  .app-content .card-body { padding: .75rem; }
+  .table-responsive > .table th,
+  .table-responsive > .table td { padding: .5rem .55rem; }
+  .table td .btn { white-space: nowrap; margin-bottom: .25rem; }
+  .small-box .inner h3 { font-size: 1.6rem; }
+}
